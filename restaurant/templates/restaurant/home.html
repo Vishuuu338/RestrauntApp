@@ -1,0 +1,306 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice &amp; Ember Kitchen</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAF7F2;
+            color: #2B2D42;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #1B4332;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 18px 15px;
+        }
+        header h1 {
+            color: #D4A373;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #143326;
+            border-top: 2px solid #D4A373;
+            border-bottom: 2px solid #D4A373;
+            z-index: 10;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            display: block;
+            padding: 12px 22px;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background-color: #D4A373;
+            color: #1B4332;
+        }
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+            flex: 1;
+        }
+        section {
+            scroll-margin-top: 60px;
+            margin-bottom: 45px;
+        }
+        .banner {
+            position: relative;
+            border: 3px solid #D4A373;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            background-color: #1B4332;
+        }
+        .banner img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            opacity: 0.78;
+        }
+        .banner-text {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background-color: rgba(27, 67, 50, 0.88);
+            color: #FFFFFF;
+            padding: 15px 18px;
+            border-left: 4px solid #D4A373;
+            border-radius: 6px;
+        }
+        .banner-text h2 {
+            color: #D4A373;
+            margin-bottom: 5px;
+        }
+        .title {
+            text-align: center;
+            color: #1B4332;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2DDD5;
+            border-top: 4px solid #1B4332;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 250px;
+            max-width: 340px;
+        }
+        .menu-card {
+            flex: 1 1 220px;
+            max-width: 255px;
+        }
+        .staff-card {
+            flex: 1 1 280px;
+            max-width: 340px;
+            text-align: center;
+            align-items: center;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .staff-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid #D4A373;
+        }
+        .card h3 {
+            color: #1B4332;
+            margin-bottom: 6px;
+        }
+        .card p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            flex: 1;
+        }
+        .card a {
+            color: #1B4332;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid #D4A373;
+            align-self: flex-start;
+        }
+        .price, .role {
+            color: #9C6644;
+            font-weight: bold;
+        }
+        .role {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .contact-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2DDD5;
+            border-left: 4px solid #1B4332;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1 1 320px;
+            max-width: 520px;
+        }
+        .contact-card h3 {
+            color: #1B4332;
+            margin-bottom: 8px;
+        }
+        .contact-card p {
+            margin-bottom: 6px;
+        }
+        footer {
+            background-color: #1B4332;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 15px;
+            border-top: 3px solid #D4A373;
+            font-size: 14px;
+        }
+        footer span {
+            color: #D4A373;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SPICE &amp; EMBER KITCHEN</h1>
+        <p>Fresh Flavors &amp; Warm Hospitality</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#administration">ADMINISTRATION</a></li>
+            <li><a href="#contact">CONTACT US</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="banner">
+                <img src="{% static 'restaurant/images/banner.svg' %}" alt="Banner">
+                <div class="banner-text">
+                    <h2>Welcome to Spice &amp; Ember Kitchen</h2>
+                    <p>Freshly prepared Indian and continental dishes made with hand-roasted spices and seasonal ingredients.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="card">
+                    <img src="{% static 'restaurant/images/food_4.svg' %}" alt="Our Menu">
+                    <h3>Our New Menu</h3>
+                    <p>Explore twelve starters, curries, continental mains, breads, and desserts prepared daily.</p>
+                    <a href="#menu">View Menu</a>
+                </div>
+                <div class="card">
+                    <img src="{% static 'restaurant/images/staff_1.svg' %}" alt="Our Team">
+                    <h3>Meet Our Team</h3>
+                    <p>Led by six chefs and hospitality managers dedicated to great food and service.</p>
+                    <a href="#administration">See Administration</a>
+                </div>
+                <div class="card">
+                    <img src="{% static 'restaurant/images/food_8.svg' %}" alt="Opening Hours">
+                    <h3>Opening Hours</h3>
+                    <p>Mon - Fri: 11 AM - 10 PM<br>Saturday: 11 AM - 11 PM<br>Sunday: 12 PM - 10:30 PM</p>
+                    <a href="#contact">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <h2 class="title">Our Menu</h2>
+            <p class="subtitle">Twelve freshly prepared dishes from our kitchen</p>
+            <div class="row">
+                {% for item in menu_items %}
+                <div class="card menu-card">
+                    <img src="{% static item.image %}" alt="{{ item.name }}">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <div class="price">{{ item.price }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="administration">
+            <h2 class="title">Administration</h2>
+            <p class="subtitle">Meet our six team leaders</p>
+            <div class="row">
+                {% for person in staff_members %}
+                <div class="card staff-card">
+                    <img src="{% static person.photo %}" alt="{{ person.name }}">
+                    <h3>{{ person.name }}</h3>
+                    <div class="role">{{ person.designation }}</div>
+                    <p>{{ person.bio }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2 class="title">Contact Us</h2>
+            <p class="subtitle">Visit us or get in touch for bookings</p>
+            <div class="row">
+                <div class="contact-card">
+                    <h3>Address</h3>
+                    <p><strong>Spice &amp; Ember Kitchen</strong></p>
+                    <p>42 Anna Salai, Teynampet</p>
+                    <p>Chennai, Tamil Nadu - 600018</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Phone &amp; E-mail</h3>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Landline:</strong> 044-2435-6789</p>
+                    <p><strong>E-mail:</strong> contact@spiceandember.in</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Spice &amp; Ember Kitchen | Designed by <span>Vishal U</span></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" fill="#EDE0D4"/>
+  <path d="M40 240 C40 175 200 175 200 240 Z" fill="#1B4332"/>
+  <circle cx="120" cy="102" r="46" fill="#CB997E"/>
+  <path d="M74 96 C78 52 162 52 166 96 C152 76 88 76 74 96 Z" fill="#2B2D42"/>
+  <text x="120" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#D4A373">AS</text>
+</svg>
